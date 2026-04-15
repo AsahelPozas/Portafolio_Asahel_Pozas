@@ -264,17 +264,10 @@
     overflow: hidden;
     position: relative;
   }
-  .avatar-silhouette {
-    width: 220px; height: 250px;
-    background: var(--gray-light);
-    border-radius: 50% 50% 0 0;
-    display: flex; align-items: flex-start; justify-content: center;
-    padding-top: 32px;
-  }
-  .avatar-head {
-    width: 72px; height: 72px;
-    background: var(--gray-mid);
-    border-radius: 50%;
+  .avatar-frame img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center top;
   }
 
   .hero-number {
@@ -325,20 +318,12 @@
     background: var(--off-white);
     border-radius: var(--radius-lg);
     border: 0.5px solid var(--border);
-    display: flex; align-items: flex-end; justify-content: center;
     overflow: hidden;
   }
-  .about-img-inner {
-    width: 72%; height: 82%;
-    background: var(--gray-light);
-    border-radius: 50% 50% 0 0;
-    display: flex; align-items: flex-start; justify-content: center;
-    padding-top: 36px;
-  }
-  .about-img-head {
-    width: 80px; height: 80px;
-    background: var(--gray-mid);
-    border-radius: 50%;
+  .about-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center top;
   }
 
   .about-content { display: flex; flex-direction: column; gap: 2rem; }
@@ -513,14 +498,21 @@
   .proj-card:hover { transform: translateY(-4px); }
 
   .proj-header {
-    padding: 2rem;
+    padding: 0;
     position: relative;
     overflow: hidden;
+    height: 200px;
   }
   .proj-header.dark    { background: var(--black); }
   .proj-header.navy    { background: #0f1929; }
   .proj-header.charcoal{ background: #1c1c1e; }
   .proj-header.slate   { background: #1e2a38; }
+
+  .proj-header img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
 
   .proj-title {
     font-family: var(--font-display);
@@ -528,19 +520,6 @@
     color: var(--white);
     letter-spacing: -0.02em;
     margin-bottom: 1rem;
-  }
-
-  .proj-mockup {
-    height: 90px;
-    background: rgba(255,255,255,0.04);
-    border-radius: 8px;
-    border: 0.5px solid rgba(255,255,255,0.08);
-    display: flex; align-items: center; gap: 6px;
-    padding: 0 1rem;
-  }
-  .proj-mockup-bar {
-    height: 4px; border-radius: 2px;
-    background: rgba(255,255,255,0.15);
   }
 
   .proj-body { padding: 1.5rem; }
@@ -784,9 +763,7 @@
 
   <div class="hero-right">
     <div class="avatar-frame">
-      <div class="avatar-silhouette">
-        <div class="avatar-head"></div>
-      </div>
+      <img src="assets/images/foto_Asahel.jpg" alt="Foto de Asahel Pozas" />
     </div>
   </div>
 </section>
@@ -796,9 +773,7 @@
   <div class="about-grid">
     <div class="about-img-wrap">
       <div class="about-img">
-        <div class="about-img-inner">
-          <div class="about-img-head"></div>
-        </div>
+        <img src="assets/images/foto_Asahel.jpg" alt="Foto de Asahel Pozas" />
       </div>
     </div>
     <div class="about-content">
@@ -832,22 +807,13 @@
         <div class="tech-item"><div class="tech-badge html">H5</div><span class="tech-name">HTML5</span></div>
         <div class="tech-item"><div class="tech-badge css">CSS</div><span class="tech-name">CSS3</span></div>
         <div class="tech-item"><div class="tech-badge js">JS</div><span class="tech-name">JavaScript</span></div>
-        <div class="tech-item"><div class="tech-badge ts">TS</div><span class="tech-name">TypeScript</span></div>
-        <div class="tech-item"><div class="tech-badge react">⚛</div><span class="tech-name">React</span></div>
-        <div class="tech-item"><div class="tech-badge vue">V</div><span class="tech-name">Vue.js</span></div>
       </div>
     </div>
     <div>
       <p class="skills-group-label">Backend & Terminal</p>
       <div class="tech-grid">
-        <div class="tech-item"><div class="tech-badge node">N</div><span class="tech-name">Node.js</span></div>
         <div class="tech-item"><div class="tech-badge python">Py</div><span class="tech-name">Python</span></div>
-        <div class="tech-item"><div class="tech-badge ex">Ex</div><span class="tech-name">Express</span></div>
         <div class="tech-item"><div class="tech-badge git">G</div><span class="tech-name">Git</span></div>
-        <div class="tech-item"><div class="tech-badge bash">$_</div><span class="tech-name">Bash</span></div>
-        <div class="tech-item"><div class="tech-badge linux">Lx</div><span class="tech-name">Linux</span></div>
-        <div class="tech-item"><div class="tech-badge aws">☁</div><span class="tech-name">AWS</span></div>
-        <div class="tech-item"><div class="tech-badge docker">D</div><span class="tech-name">Docker</span></div>
       </div>
     </div>
   </div>
@@ -860,42 +826,31 @@
   <div class="proj-grid">
     <div class="proj-card">
       <div class="proj-header dark">
-        <div class="proj-title">BlackBorne</div>
-        <div class="proj-mockup">
-          <div class="proj-mockup-bar" style="width:40%"></div>
-          <div class="proj-mockup-bar" style="width:20%"></div>
-          <div class="proj-mockup-bar" style="width:30%"></div>
-        </div>
+        <img src="assets/images/Hero_hera_perfumes.jpg" alt="Hera Perfumes" />
       </div>
       <div class="proj-body">
-        <p>Aplicación web completa con panel de control avanzado, configuración adaptable y alto rendimiento en producción.</p>
+        <p>Tienda en línea de perfumería de lujo con colecciones exclusivas, diseño elegante y experiencia de compra sofisticada.</p>
         <div class="proj-tags">
-          <span class="proj-tag">React</span>
-          <span class="proj-tag">Node.js</span>
-          <span class="proj-tag">MongoDB</span>
-          <span class="proj-tag">AWS</span>
+          <span class="proj-tag">HTML</span>
+          <span class="proj-tag">CSS</span>
+          <span class="proj-tag">JavaScript</span>
         </div>
-        <a href="#" class="proj-link">Ver documentación →</a>
+        <a href="https://crisdrgomez.github.io/Prototipo/" target="_blank" class="proj-link">Ver proyecto →</a>
       </div>
     </div>
 
     <div class="proj-card">
       <div class="proj-header slate">
-        <div class="proj-title">SandBox</div>
-        <div class="proj-mockup">
-          <div class="proj-mockup-bar" style="width:55%"></div>
-          <div class="proj-mockup-bar" style="width:25%"></div>
-        </div>
+        <img src="assets/images/Hero_puntocero.png" alt="PuntoCero" />
       </div>
       <div class="proj-body">
-        <p>Entorno de desarrollo y pruebas con interfaz de línea de comandos, soporte para múltiples lenguajes y automatización de pipelines.</p>
+        <p>Plataforma de ropa y accesorios deportivos con catálogo interactivo, diseño moderno y experiencia de usuario optimizada.</p>
         <div class="proj-tags">
-          <span class="proj-tag">TypeScript</span>
-          <span class="proj-tag">Docker</span>
-          <span class="proj-tag">Linux</span>
-          <span class="proj-tag">CI/CD</span>
+          <span class="proj-tag">HTML</span>
+          <span class="proj-tag">CSS</span>
+          <span class="proj-tag">JavaScript</span>
         </div>
-        <a href="#" class="proj-link">Ingresar sandbox →</a>
+        <a href="https://asahelpozas.github.io/Hack-1/" target="_blank" class="proj-link">Ver proyecto →</a>
       </div>
     </div>
 
@@ -922,15 +877,15 @@
         </a>
         <a href="#" class="contact-link">
           <div class="contact-link-icon">in</div>
-          <span class="contact-link-text">linkedin.com/in/tu-perfil</span>
+          <span class="contact-link-text">linkedin.com/in/asahel-pozas/</span>
         </a>
         <a href="#" class="contact-link">
           <div class="contact-link-icon">gh</div>
-          <span class="contact-link-text">github.com/tu-usuario</span>
+          <span class="contact-link-text">github.com/AsahelPozas/</span>
         </a>
         <a href="#" class="contact-link">
           <div class="contact-link-icon">+</div>
-          <span class="contact-link-text">+57 322 800 0000</span>
+          <span class="contact-link-text">+52 123 123 1234</span>
         </a>
       </div>
     </div>
@@ -948,7 +903,7 @@
       </div>
       <div class="form-group">
         <label>WhatsApp (opcional)</label>
-        <input type="tel" placeholder="+57 000 000 0000" />
+        <input type="tel" placeholder="+52 123 123 1234" />
       </div>
       <div class="form-group">
         <label>Proyecto</label>
